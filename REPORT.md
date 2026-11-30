@@ -79,6 +79,26 @@ The full list, with subject, company and impact, is in `outputs/open_rfis_past_d
 
 November 2025 is low because work started on November 3. October 2026 has the most open RFIs because many were submitted only days before the export date.
 
+## 4. Do High priority RFIs really get answered faster?
+
+**Why it matters:** if the priority flag does not speed up answers, urgent questions wait in the same queue as routine ones and can hold up work in the field.
+
+**Answer: partly.** High priority RFIs are answered faster than Medium and Low ones: about 5 days, compared with 9 and 11. So the design team does respond to the flag. But High RFIs are allowed only 3 days, and just **25% are answered within that time**. That is the worst on-time rate of the three priorities. A typical High RFI (median 5 days) comes back two days late. In short, the system ranks the work correctly but does not deliver the speed it promises for urgent questions.
+
+![Average days to answer by priority vs. allowed time](outputs/days_by_priority.png)
+
+| Priority | Allowed days | Closed RFIs | Avg days | Median days | Answered on time | Open RFIs past due |
+|---|---:|---:|---:|---:|---:|---:|
+| High | 3 | 61 | 5.4 | 5 | 25% (15 of 61) | 1 of 1 |
+| Medium | 7 | 120 | 9.0 | 7 | 53% (64 of 120) | 7 of 11 |
+| Low | 10 | 40 | 11.1 | 9.5 | 60% (24 of 40) | 5 of 5 |
+
+- **On time** means answered on or before `date_required`. Calendar days are used, Void RFIs are excluded, and past due is counted as of October 30, 2026.
+- The one past-due High RFI, RFI-248 (Architectural, Architect), was due October 29 and is only 1 day overdue. The older past-due items are all Medium and Low, and nearly all sit with the MEP Engineer (see Section 2).
+- **What to consider:** either commit the design team to the 3-day turnaround for High RFIs, or set a realistic target (about 5 days) so "High" still means something to the field.
+
+Script: `priority_analysis.py` · Table: `outputs/days_by_priority.csv`
+
 ## Limitations
 
 - Open RFIs have no answer time yet, so the "days to answer" figures understate how slow the MEP Engineer really is.
